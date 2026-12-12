@@ -2,6 +2,7 @@ import { useState } from 'react'
 import SignIn from './auth/SignIn'
 import { useSession } from './auth/useSession'
 import { Avatar } from './components/Avatar'
+import { TabBar } from './components/TabBar'
 import { Banner } from './components/ui'
 import type { BackupSource } from './data/export'
 import { useChecklistItems, useCities, usePeople, usePreferences } from './data/places'
@@ -9,22 +10,13 @@ import { useTrips } from './data/trips'
 import { isDemo } from './lib/demo'
 import { todayIso } from './engine'
 import { isSupabaseConfigured } from './lib/supabase'
+import { TABS, type TabId } from './lib/tabs'
 import Check from './screens/Check'
 import Cities from './screens/Cities'
 import Home from './screens/Home'
 import People from './screens/People'
 import Profile from './screens/Profile'
 import Trips from './screens/Trips'
-
-const TABS = [
-  { id: 'home', label: 'Home', icon: 'home' },
-  { id: 'trips', label: 'Trips', icon: 'flight_takeoff' },
-  { id: 'check', label: 'Check', icon: 'fact_check' },
-  { id: 'cities', label: 'Cities', icon: 'location_city' },
-  { id: 'people', label: 'People', icon: 'group' },
-] as const
-
-type TabId = (typeof TABS)[number]['id']
 
 export default function App() {
   const { session, loading } = useSession()
@@ -161,36 +153,7 @@ function Shell() {
         {tab === 'profile' && <Profile api={prefs} backup={backup} onDone={() => go('home')} />}
       </main>
 
-      {/* Floating tab bar: dark plum pill above the bottom edge; the active tab is a filled magenta circle. */}
-      <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-10 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-        <ul className="mx-auto flex max-w-md justify-between rounded-[28px] bg-ink px-1.5 py-1.5 shadow-[0_8px_24px_rgba(43,26,36,0.28)]">
-          {TABS.map((t) => {
-            const active = t.id === tab
-            return (
-              <li key={t.id} className="flex-1">
-                <button
-                  type="button"
-                  onClick={() => go(t.id)}
-                  aria-current={active ? 'page' : undefined}
-                  className={`group flex w-full flex-col items-center gap-0.5 rounded-2xl py-1 text-[10px] font-bold ${
-                    active ? 'text-white' : 'text-cream/75 hover:text-white'
-                  }`}
-                >
-                  <span
-                    aria-hidden="true"
-                    className={`material-symbols-outlined flex h-10 w-10 items-center justify-center rounded-full transition-colors ${
-                      active ? 'filled bg-brand text-white' : 'group-hover:bg-white/10 group-active:bg-white/20'
-                    }`}
-                  >
-                    {t.icon}
-                  </span>
-                  {t.label}
-                </button>
-              </li>
-            )
-          })}
-        </ul>
-      </nav>
+      <TabBar current={tab === 'profile' ? null : tab} currentLabel={title} onOpen={go} />
     </div>
   )
 }

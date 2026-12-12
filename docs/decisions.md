@@ -131,7 +131,7 @@ This page lists each major choice, the options considered and why this one won. 
 | | |
 |---|---|
 | **Options** | Logic inside the screen components, or logic in plain TypeScript modules. |
-| **Chosen** | Plain TypeScript in [`src/engine/`](../src/engine/), with 119 tests across the project. |
+| **Chosen** | Plain TypeScript in [`src/engine/`](../src/engine/), with 127 tests across the project. |
 | **Why** | The 90/180 rule has edge cases that are easy to get wrong, such as entry and exit days, the rolling window and trips spanning two zones. Plain functions can be tested without a browser. |
 
 ## 16. Database changes as SQL files, applied by hand

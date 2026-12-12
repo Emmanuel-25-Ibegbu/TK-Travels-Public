@@ -35,8 +35,8 @@ npm test
 Expected result:
 
 ```text
- Test Files  13 passed (13)
-      Tests  119 passed (119)
+ Test Files  14 passed (14)
+      Tests  127 passed (127)
 ```
 
 To look around before setting anything up, run `npm run dev` and open `http://localhost:5173/?demo`, where demo mode shows sample data held in memory.
@@ -90,7 +90,7 @@ What each file creates:
 
 ### 4a. Code length and sign-up
 
-**Authentication → Sign In / Providers → Email:**
+Open **Authentication → Sign In / Providers**, scroll down to **Auth Providers** and click the **Email** row, then set:
 
 - **Email OTP Length:** `6`, because the app shows 6 boxes and Supabase's default for new projects is 8.
 - **Email OTP Expiration:** `600` seconds (10 minutes), the value used in production.

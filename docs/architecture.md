@@ -117,7 +117,7 @@ The rules loader is strict, so a country name instead of a two-letter code, or o
 
 1. A commit lands on `main` in GitHub.
 2. Cloudflare Pages runs `npm run build`, which runs three steps in order:
-   1. `vitest run`: 119 tests, including the visa rules loader and the attacks on the access rules.
+   1. `vitest run`: 127 tests, including the visa rules loader and the attacks on the access rules.
    2. `tsc -b`: the TypeScript type check.
    3. `vite build`: the production bundle in `dist/`.
 3. If any step fails, the build stops and Cloudflare keeps serving the last good version ([evidence](evidence/rules-guard.txt)).

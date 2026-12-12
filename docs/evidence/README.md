@@ -1,6 +1,6 @@
 # Evidence
 
-This folder holds the saved proof behind the [evidence pack](../evidence-pack.md) and the [findings report](../findings.md). The text files are outputs of commands run on 2026-12-11 and 2026-12-12, with the date inside each file, and the screenshots were taken on 2026-12-11, with the new code expiry added on 2026-12-12, from the production Supabase, Cloudflare and GitHub settings and from the live site. Email addresses, the project address and variable values are hidden or cropped out.
+This folder holds the saved proof behind the [evidence pack](../evidence-pack.md) and the [findings report](../findings.md). The text files are outputs of commands run between 2026-12-11 and 2026-12-13, with the date inside each file, and the screenshots were taken on 2026-12-11, with the new code expiry added on 2026-12-12, from the production Supabase, Cloudflare and GitHub settings and from the live site. Email addresses, the project address and variable values are hidden or cropped out.
 
 ## Command outputs
 
@@ -12,7 +12,7 @@ This folder holds the saved proof behind the [evidence pack](../evidence-pack.md
 | [logged-out-access.txt](logged-out-access.txt) | With only the public key, every table refuses reading and writing, and the photo bucket lists nothing. |
 | [build-check.txt](build-check.txt) | The built site holds no secret key and no demo data. |
 | [secret-scan.txt](secret-scan.txt) | No key, token or password appears in any commit, and a control check confirms the scan itself works. |
-| [tests.txt](tests.txt) | All 119 automated tests pass. |
+| [tests.txt](tests.txt) | All 127 automated tests pass. |
 | [rules-guard.txt](rules-guard.txt) | A broken edit to `visa-rules.json` stops the build before anything is deployed. |
 | [dependency-audit.txt](dependency-audit.txt) | `npm audit` finds 0 known vulnerabilities. |
 | [keep-alive-runs.txt](keep-alive-runs.txt) | The keep-alive job succeeded on all 8 runs from Nov 17 to Dec 11, 2026, never more than about 4 days apart. |

@@ -88,7 +88,7 @@ The browser talks to Supabase directly, so there is no server of our own to patc
 | Hosting | Cloudflare Pages, free plan | A free HTTPS address that rebuilds on every push to `main`. |
 | Login emails | Custom SMTP set in Supabase | Supabase's built-in sender only reaches its own team members. |
 | Automation | GitHub Actions | Keeps the free database from pausing. |
-| Quality gates | Vitest (119 tests), PGlite, TypeScript type check, oxlint, npm audit | The build stops if any test or type check fails. PGlite is a small in-memory Postgres, used to attack the access rules without touching live data. |
+| Quality gates | Vitest (127 tests), PGlite, TypeScript type check, oxlint, npm audit | The build stops if any test or type check fails. PGlite is a small in-memory Postgres, used to attack the access rules without touching live data. |
 
 Every service runs on its free plan.
 
@@ -116,8 +116,8 @@ npm run dev
 Expected test result:
 
 ```text
- Test Files  13 passed (13)
-      Tests  119 passed (119)
+ Test Files  14 passed (14)
+      Tests  127 passed (127)
 ```
 
 Then open `http://localhost:5173/?demo` in a browser. Without `?demo`, the app shows "Not connected yet" until Supabase is set up.
@@ -141,7 +141,7 @@ To deploy your own copy with real sign-in, follow [docs/setup.md](docs/setup.md)
 ## Results
 
 - In production since November 2026 at a free `pages.dev` address.
-- 119 automated tests pass, 34 of them on the access rules, TypeScript and lint checks are clean, and `npm audit` finds 0 vulnerabilities.
+- 127 automated tests pass, 34 of them on the access rules, TypeScript and lint checks are clean, and `npm audit` finds 0 vulnerabilities.
 - Logged-out requests are refused on every table, for reading and writing.
 - The keep-alive job succeeded on all 8 runs from November 17 to December 11, 2026, and the longest gap between runs was about 4 days, well inside the 7-day pause limit.
 - Export tested on an Android phone.
