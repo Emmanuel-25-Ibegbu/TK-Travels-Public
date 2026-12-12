@@ -1,0 +1,79 @@
+# Logged-out access check
+# Each request below sends only the public (publishable) key, with no signed-in user.
+# This is exactly what any visitor to the website, or anyone who copies the key from it, can send.
+# Date: 2026-12-11 (UTC), with the last four write checks added on 2026-12-12.
+# Project address and key replaced with PROJECT_REF and PUBLISHABLE_KEY.
+
+## Read table "trips"
+GET https://PROJECT_REF.supabase.co/rest/v1/trips?select=*&limit=1
+-> HTTP 401
+{"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT SELECT ON public.trips TO anon;","message":"permission denied for table trips"}
+
+## Read table "cities"
+GET https://PROJECT_REF.supabase.co/rest/v1/cities?select=*&limit=1
+-> HTTP 401
+{"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT SELECT ON public.cities TO anon;","message":"permission denied for table cities"}
+
+## Read table "checklist_items"
+GET https://PROJECT_REF.supabase.co/rest/v1/checklist_items?select=*&limit=1
+-> HTTP 401
+{"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT SELECT ON public.checklist_items TO anon;","message":"permission denied for table checklist_items"}
+
+## Read table "people"
+GET https://PROJECT_REF.supabase.co/rest/v1/people?select=*&limit=1
+-> HTTP 401
+{"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT SELECT ON public.people TO anon;","message":"permission denied for table people"}
+
+## Read table "preferences"
+GET https://PROJECT_REF.supabase.co/rest/v1/preferences?select=*&limit=1
+-> HTTP 401
+{"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT SELECT ON public.preferences TO anon;","message":"permission denied for table preferences"}
+
+## Add a row to "trips"
+POST https://PROJECT_REF.supabase.co/rest/v1/trips
+body: {"country":"FR","entry_date":"2030-01-01"}
+-> HTTP 401
+{"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT INSERT ON public.trips TO anon;","message":"permission denied for table trips"}
+
+## Add a row to "cities" (checked 2026-12-12)
+POST https://PROJECT_REF.supabase.co/rest/v1/cities
+body: {}
+-> HTTP 401
+{"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT INSERT ON public.cities TO anon;","message":"permission denied for table cities"}
+
+## Add a row to "checklist_items" (checked 2026-12-12)
+POST https://PROJECT_REF.supabase.co/rest/v1/checklist_items
+body: {}
+-> HTTP 401
+{"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT INSERT ON public.checklist_items TO anon;","message":"permission denied for table checklist_items"}
+
+## Add a row to "people" (checked 2026-12-12)
+POST https://PROJECT_REF.supabase.co/rest/v1/people
+body: {}
+-> HTTP 401
+{"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT INSERT ON public.people TO anon;","message":"permission denied for table people"}
+
+## Add a row to "preferences" (checked 2026-12-12)
+POST https://PROJECT_REF.supabase.co/rest/v1/preferences
+body: {}
+-> HTTP 401
+{"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT INSERT ON public.preferences TO anon;","message":"permission denied for table preferences"}
+
+## List files in the private "avatars" bucket
+POST https://PROJECT_REF.supabase.co/storage/v1/object/list/avatars
+body: {"prefix":"","limit":10}
+-> HTTP 200
+[]
+
+## Call the keep-alive function (the one thing logged-out callers may do)
+POST https://PROJECT_REF.supabase.co/rest/v1/rpc/keep_alive
+body: {}
+-> HTTP 200
+"awake"
+
+
+# Notes
+# - Every table refuses both reading and writing (code 42501, permission denied).
+# - The avatars list comes back empty, which shows that nothing is visible to a logged-out caller,
+#   although it does not show whether the bucket holds any photos.
+# - keep_alive returns the fixed word "awake" and reads no data (supabase/003_keep_alive.sql).

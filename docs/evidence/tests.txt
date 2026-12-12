@@ -1,0 +1,135 @@
+# Automated tests
+# Command: npx vitest run --reporter=verbose   (run in the repo folder)
+# Date: 2026-12-12 (UTC)
+
+
+ RUN  v5.1.0 <repo>
+
+ ✓ src/engine/quickCheck.test.ts > quick check: Schengen > says OK with days to spare 9ms
+ ✓ src/engine/quickCheck.test.ts > quick check: Schengen > allows exactly 90 days 1ms
+ ✓ src/engine/quickCheck.test.ts > quick check: Schengen > says a 91-day stay never fits 1ms
+ ✓ src/engine/quickCheck.test.ts > quick check: Schengen > counts earlier trips: over by 14, latest exit and earliest entry 9ms
+ ✓ src/engine/quickCheck.test.ts > quick check: Schengen > finds the first day a fresh stay is allowed after using all 90 1ms
+ ✓ src/engine/quickCheck.test.ts > quick check: Schengen > warns when a stay pushes an already planned trip over the limit 5ms
+ ✓ src/engine/quickCheck.test.ts > quick check: Schengen > uses the sample history: 6 days used in Oct 2026 3ms
+ ✓ src/engine/quickCheck.test.ts > quick check: Schengen > notes that an open trip is counted up to today only 2ms
+ ✓ src/engine/quickCheck.test.ts > quick check: UK and Ireland > flags a UK stay over 6 months, which never fits 7ms
+ ✓ src/engine/quickCheck.test.ts > quick check: UK and Ireland > treats a stay straight after the current visit as the same visit 1ms
+ ✓ src/engine/quickCheck.test.ts > quick check: UK and Ireland > allows 90 days in Ireland and flags 91 3ms
+ ✓ src/engine/quickCheck.test.ts > quick check: other countries > has no limit for untracked countries, with a hint for Schengen look-alikes 1ms
+ ✓ src/engine/quickCheck.test.ts > quick check: other countries > rejects an exit before the entry 1ms
+ ✓ src/data/countries.test.ts > country search > finds countries by the start of their name 6ms
+ ✓ src/data/countries.test.ts > country search > finds countries by their 2-letter code 2ms
+ ✓ src/data/countries.test.ts > country search > finds countries by other names people use 4ms
+ ✓ src/data/countries.test.ts > country search > ignores accents and capitals 1ms
+ ✓ src/data/countries.test.ts > country search > matches words inside a name 3ms
+ ✓ src/data/countries.test.ts > country search > returns nothing for nonsense and everything for an empty box 2ms
+ ✓ src/engine/summary.test.ts > Schengen 90/180 dashboard > drops a day out of the window exactly 180 days later 4ms
+ ✓ src/engine/summary.test.ts > Schengen 90/180 dashboard > allows exactly 90 days (0 left, careful) and flags day 91 as over 3ms
+ ✓ src/engine/summary.test.ts > Schengen 90/180 dashboard > does not count planned future trips as used 1ms
+ ✓ src/engine/summary.test.ts > Schengen 90/180 dashboard > says when the next used day frees up 1ms
+ ✓ src/engine/summary.test.ts > Schengen 90/180 dashboard > works out the last day of a stay when the traveller is in Schengen now 1ms
+ ✓ src/engine/summary.test.ts > Schengen 90/180 dashboard > handles a window that crosses a leap day 1ms
+ ✓ src/engine/summary.test.ts > Schengen 90/180 dashboard > counts days across separate trips inside one window 1ms
+ ✓ src/engine/summary.test.ts > UK and Ireland per-visit dashboard > joins back-to-back UK trips into one visit 2ms
+ ✓ src/engine/summary.test.ts > UK and Ireland per-visit dashboard > starts a new visit after leaving the UK 1ms
+ ✓ src/engine/summary.test.ts > UK and Ireland per-visit dashboard > warns about a planned UK visit that is too long 1ms
+ ✓ src/engine/summary.test.ts > UK and Ireland per-visit dashboard > flags an Irish visit over 90 days 1ms
+ ✓ src/engine/summary.test.ts > Sample itinerary (London, Amsterdam, Edinburgh, Dublin), seen on 4 Nov 2026 > Schengen: 6 used, 84 left, first days free up on 1 Apr 2027 1ms
+ ✓ src/engine/summary.test.ts > Sample itinerary (London, Amsterdam, Edinburgh, Dublin), seen on 4 Nov 2026 > UK: 54 days in the last 12 months, not there now 1ms
+ ✓ src/engine/summary.test.ts > Sample itinerary (London, Amsterdam, Edinburgh, Dublin), seen on 4 Nov 2026 > Ireland: not there now 0ms
+ ✓ src/engine/history.test.ts > missing-history banner > flags gaps in the sample history as of 4 Nov 2026: before 15 Aug (window back to 9 May) and after 14 Oct 9ms
+ ✓ src/engine/history.test.ts > missing-history banner > stops flagging the start once history covers the whole window 1ms
+ ✓ src/engine/history.test.ts > missing-history banner > does not flag a gap while a trip covers today 1ms
+ ✓ src/engine/history.test.ts > missing-history banner > ignores future trips when looking for the last logged day 1ms
+ ✓ src/engine/history.test.ts > missing-history banner > has nothing to say about an empty log 2ms
+ ✓ src/engine/rules.test.ts > visa-rules.json > is valid 5ms
+ ✓ src/engine/rules.test.ts > visa-rules.json > lists the 29 Schengen members 3ms
+ ✓ src/engine/rules.test.ts > visa-rules.json > maps countries to zones, including the edge cases from the brief 1ms
+ ✓ src/engine/rules.test.ts > parseRules catches editing mistakes > rejects a country listed in two zones 1ms
+ ✓ src/engine/rules.test.ts > parseRules catches editing mistakes > rejects a country name instead of a code 1ms
+ ✓ src/engine/rules.test.ts > parseRules catches editing mistakes > rejects a per-visit rule with both days and months 1ms
+ ✓ src/engine/rules.test.ts > parseRules catches editing mistakes > rejects a rolling rule with more days than the window 1ms
+ ✓ src/engine/rules.test.ts > parseRules catches editing mistakes > rejects a missing or unknown zone 1ms
+ ✓ src/engine/rules.test.ts > parseRules catches editing mistakes > rejects a Schengen country in notInSchengen 1ms
+ ✓ src/engine/calendar.test.ts > calendar month view > colours travel days with both zones, in a fixed order 8ms
+ ✓ src/engine/calendar.test.ts > calendar month view > only includes days inside the month asked for 1ms
+ ✓ src/engine/calendar.test.ts > calendar month view > counts days per zone for the month summary 1ms
+ ✓ src/engine/calendar.test.ts > calendar month view > shows an open trip up to today only 1ms
+ ✓ src/engine/dates.test.ts > dates > round-trips ISO dates 6ms
+ ✓ src/engine/dates.test.ts > dates > rejects dates that do not exist 2ms
+ ✓ src/engine/dates.test.ts > dates > is not thrown off by daylight saving changes 1ms
+ ✓ src/engine/dates.test.ts > dates > adds calendar months, clamping to the end of shorter months 1ms
+ ✓ src/engine/dates.test.ts > dates > reads today from the local clock 1ms
+ ✓ src/engine/counting.test.ts > turning trips into days > counts entry and exit days as full days 5ms
+ ✓ src/engine/counting.test.ts > turning trips into days > counts a same-day trip as one day 1ms
+ ✓ src/engine/counting.test.ts > turning trips into days > counts a day spent in two zones for both 1ms
+ ✓ src/engine/counting.test.ts > turning trips into days > does not double count a day shared by two Schengen trips 1ms
+ ✓ src/engine/counting.test.ts > turning trips into days > counts a trip with no exit date up to and including today 1ms
+ ✓ src/engine/counting.test.ts > turning trips into days > keeps the UK and Ireland separate from Schengen and from each other 1ms
+ ✓ src/engine/counting.test.ts > turning trips into days > ignores a trip whose exit is before its entry, and explains why 2ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > trips > the owner can read their own row 9ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > trips > another signed-in user sees nothing 3ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > trips > another signed-in user cannot change or delete it 11ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > trips > another signed-in user cannot add a row in the owner’s name 8ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > trips > the owner cannot hand their row to someone else 7ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > trips > a logged-out visitor is refused every action 12ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > cities > the owner can read their own row 4ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > cities > another signed-in user sees nothing 3ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > cities > another signed-in user cannot change or delete it 12ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > cities > another signed-in user cannot add a row in the owner’s name 4ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > cities > the owner cannot hand their row to someone else 4ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > cities > a logged-out visitor is refused every action 12ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > checklist_items > the owner can read their own row 3ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > checklist_items > another signed-in user sees nothing 3ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > checklist_items > another signed-in user cannot change or delete it 9ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > checklist_items > another signed-in user cannot add a row in the owner’s name 3ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > checklist_items > the owner cannot hand their row to someone else 3ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > checklist_items > a logged-out visitor is refused every action 19ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > people > the owner can read their own row 3ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > people > another signed-in user sees nothing 2ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > people > another signed-in user cannot change or delete it 7ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > people > another signed-in user cannot add a row in the owner’s name 3ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > people > the owner cannot hand their row to someone else 4ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > people > a logged-out visitor is refused every action 10ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > preferences > the owner can read their own row 3ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > preferences > another signed-in user sees nothing 9ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > preferences > another signed-in user cannot change or delete it 7ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > preferences > another signed-in user cannot add a row in the owner’s name 3ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > preferences > the owner cannot hand their row to someone else 4ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > preferences > a logged-out visitor is refused every action 8ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > profile photos: another signed-in user cannot see, replace, delete or add files in the owner’s folder 40ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > the photo bucket is private 3ms
+ ✓ src/data/report.test.ts > buildReport > lists trips oldest first with full days, counting entry and exit days 8ms
+ ✓ src/data/report.test.ts > buildReport > counts an open trip up to today and marks future trips as planned 1ms
+ ✓ src/data/report.test.ts > buildReport > groups each city checklist in template order, with old categories last 1ms
+ ✓ src/data/report.test.ts > buildReport > groups people by city, A to Z, with people without a city last 1ms
+ ✓ src/data/report.test.ts > buildReport > shows only the preferences that are filled in, and the name in the title 1ms
+ ✓ src/data/report.test.ts > buildReport > keeps only web links, the same check the Cities screen uses 3ms
+ ✓ src/data/report.test.ts > buildReport > works with nothing saved yet 1ms
+ ✓ src/data/report.test.ts > reportTitle > includes the date, so the saved PDF gets a useful name 1ms
+ ✓ src/data/export.test.ts > buildExport > counts everything and stamps the time 6ms
+ ✓ src/data/export.test.ts > buildExport > lists trips oldest first, without database ids 2ms
+ ✓ src/data/export.test.ts > buildExport > puts checklist items under their city 1ms
+ ✓ src/data/export.test.ts > buildExport > keeps items whose city is missing instead of dropping them 2ms
+ ✓ src/data/export.test.ts > buildExport > leaves out the photo path but keeps the preferences 1ms
+ ✓ src/data/export.test.ts > buildExport > works with nothing saved yet 1ms
+ ✓ src/data/export.test.ts > exportFileName > names the file with the date 2ms
+ ✓ src/components/GlobeHero.test.ts > sign-in globe animation > moves the longitude lines as the globe turns 4ms
+ ✓ src/components/GlobeHero.test.ts > sign-in globe animation > hides longitude lines on the far side of the globe 1ms
+ ✓ src/components/GlobeHero.test.ts > sign-in globe animation > flies the plane round the orbit, in front at the bottom 1ms
+ ✓ src/components/GlobeHero.test.ts > sign-in globe animation > hides the plane while it passes behind the globe 1ms
+ ✓ src/lib/sweep.test.ts > Sweep this city prompt > includes the city, categories and saved preferences 4ms
+ ✓ src/lib/sweep.test.ts > Sweep this city prompt > says when no preferences are saved 0ms
+ ✓ src/lib/sweep.test.ts > links on checklist items > only allows web links 1ms
+ ✓ supabase/access-rules.test.ts > finding F-01: attaching an item to another user’s city > before the fix (files 001 and 002 only), the database accepts it 2916ms
+ ✓ supabase/access-rules.test.ts > finding F-01: attaching an item to another user’s city > after the fix (file 004), the database refuses it 2529ms
+
+ Test Files  13 passed (13)
+      Tests  119 passed (119)
+   Start at  17:01:50
+   Duration  10.99s (tests 56%, import 42%, worker 1%, transform 1%)
+
+    Isolate  13 workers spawned · ~416ms startup each (spawn + environment, per file)
+             at least ~1.39s faster with isolate: false — reuses workers across files instead of one per file
+

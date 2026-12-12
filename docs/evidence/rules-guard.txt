@@ -1,0 +1,31 @@
+# Rules file guard
+# What this shows: a bad edit to visa-rules.json stops the build, so it can never reach the live site.
+# Date: 2026-12-11 (UTC)
+#
+# Steps (run in the repo folder):
+#   1. Change the UK zone in visa-rules.json from
+#        "countries": ["GB"]
+#      to
+#        "countries": ["United Kingdom"]
+#   2. npm run build
+#   3. git checkout -- visa-rules.json   (put the file back)
+#
+# Result: npm run build exited with code 1 after stopping at the tests, so the production bundle step (vite build) never ran.
+# Cloudflare Pages runs the same npm run build, so a failed build keeps the last good version live.
+
+--- Output of step 2 (excerpt, the same message repeats for each failing test file) ---
+⎯⎯⎯⎯⎯⎯ Failed Suites 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/data/countries.test.ts [ src/data/countries.test.ts ]
+ FAIL  src/data/report.test.ts [ src/data/report.test.ts ]
+Error: visa-rules.json: zones.uk.countries has "United Kingdom", which is not a 2-letter uppercase country code like "FR"
+ ❯ fail src/engine/rules.ts:54:9
+     52|
+     53| function fail(msg: string): never {
+     54|   throw new Error(`visa-rules.json: ${msg}`)
+       |         ^
+     55| }
+     56|
+...
+ Test Files  8 failed | 4 passed (12)
+      Tests  19 passed (19)

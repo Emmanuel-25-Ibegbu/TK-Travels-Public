@@ -1,0 +1,60 @@
+# Access rules under attack
+# What this shows: one signed-in user cannot see, change, delete or plant data in another user's account,
+#   and a logged-out visitor is refused everything. It covers all 5 tables and the photo folder rules.
+# Date: 2026-12-12 (UTC)
+# Command: npx vitest run supabase --reporter=verbose   (run in the repo folder)
+# How it works: supabase/access-rules.test.ts runs the real SQL files in a throwaway Postgres in memory, then acts
+#   as two made-up users and a logged-out visitor. No live data is touched.
+# What it does not show: Supabase's own sign-in and storage services are replaced by small stand-ins, so this proves
+#   the rules, while the supabase-policies screenshots show that the same rules are on in the live project.
+
+## Result
+
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > trips > the owner can read their own row 7ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > trips > another signed-in user sees nothing 2ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > trips > another signed-in user cannot change or delete it 14ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > trips > another signed-in user cannot add a row in the owner’s name 9ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > trips > the owner cannot hand their row to someone else 8ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > trips > a logged-out visitor is refused every action 10ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > cities > the owner can read their own row 5ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > cities > another signed-in user sees nothing 3ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > cities > another signed-in user cannot change or delete it 7ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > cities > another signed-in user cannot add a row in the owner’s name 3ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > cities > the owner cannot hand their row to someone else 4ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > cities > a logged-out visitor is refused every action 16ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > checklist_items > the owner can read their own row 6ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > checklist_items > another signed-in user sees nothing 3ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > checklist_items > another signed-in user cannot change or delete it 7ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > checklist_items > another signed-in user cannot add a row in the owner’s name 3ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > checklist_items > the owner cannot hand their row to someone else 3ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > checklist_items > a logged-out visitor is refused every action 9ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > people > the owner can read their own row 2ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > people > another signed-in user sees nothing 2ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > people > another signed-in user cannot change or delete it 8ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > people > another signed-in user cannot add a row in the owner’s name 3ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > people > the owner cannot hand their row to someone else 3ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > people > a logged-out visitor is refused every action 7ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > preferences > the owner can read their own row 3ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > preferences > another signed-in user sees nothing 2ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > preferences > another signed-in user cannot change or delete it 6ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > preferences > another signed-in user cannot add a row in the owner’s name 4ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > preferences > the owner cannot hand their row to someone else 2ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > preferences > a logged-out visitor is refused every action 7ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > profile photos: another signed-in user cannot see, replace, delete or add files in the owner’s folder 13ms
+ ✓ supabase/access-rules.test.ts > access rules, with every SQL file applied > the photo bucket is private 2ms
+ ✓ supabase/access-rules.test.ts > finding F-01: attaching an item to another user’s city > before the fix (files 001 and 002 only), the database accepts it 1993ms
+ ✓ supabase/access-rules.test.ts > finding F-01: attaching an item to another user’s city > after the fix (file 004), the database refuses it 1797ms
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+
+## Check that the tests can fail
+# The "read" rule on trips was weakened on purpose, from
+#   using (user_id = (select auth.uid()))
+# to
+#   using (true)
+# and npm run build was run. The build stopped with exit code 1 before the site was built, and the file was then put back.
+
+ FAIL  supabase/access-rules.test.ts > access rules, with every SQL file applied > trips > another signed-in user sees nothing
+AssertionError: expected [ { …(9) } ] to have a length of +0 but got 1
+ Test Files  1 failed | 12 passed (13)
+      Tests  1 failed | 118 passed (119)

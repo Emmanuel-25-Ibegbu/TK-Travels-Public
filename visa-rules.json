@@ -1,0 +1,70 @@
+{
+  "about": "Visa rules used by the day tracker, for a US passport. Edit this file on GitHub and the site redeploys. Country codes are 2-letter ISO codes (FR = France, GB = United Kingdom). Any country not listed in a zone counts as 'other' and has no limit tracked. If an edit breaks the format, the automatic tests fail and the old version stays live.",
+  "lastReviewed": "2026-11-04",
+  "passport": "US",
+  "carefulWhenDaysLeftAtMost": 14,
+  "zones": {
+    "schengen": {
+      "name": "Schengen Area",
+      "rule": { "type": "rolling", "maxDays": 90, "windowDays": 180 },
+      "countries": [
+        "AT", "BE", "BG", "HR", "CZ", "DK", "EE", "FI", "FR", "DE",
+        "GR", "HU", "IS", "IT", "LV", "LI", "LT", "LU", "MT", "NL",
+        "NO", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "CH"
+      ],
+      "countsInPractice": ["MC", "SM", "VA"],
+      "notes": [
+        "90 days in any rolling 180-day window. The window ends on the day being checked.",
+        "Entry and exit days both count as full days.",
+        "Bulgaria and Romania have been full members since January 2025.",
+        "Monaco, San Marino and the Vatican have open borders with Schengen, so they count in practice.",
+        "The Canary Islands, Madeira and the Azores are in Schengen: log them as Spain (ES) or Portugal (PT)."
+      ]
+    },
+    "uk": {
+      "name": "United Kingdom",
+      "rule": { "type": "perVisit", "maxMonths": 6 },
+      "infoWindowDays": 365,
+      "countries": ["GB"],
+      "notes": [
+        "Visa type not yet confirmed. Using Standard Visitor rules until verified: up to 6 months per visit.",
+        "Days in the last 12 months are shown as information only. There is no fixed yearly cap that we know of.",
+        "Each continuous stretch in the UK counts as one visit."
+      ]
+    },
+    "ireland": {
+      "name": "Ireland",
+      "rule": { "type": "perVisit", "maxDays": 90 },
+      "countries": ["IE"],
+      "notes": [
+        "Up to 90 days per visit, granted at the border.",
+        "Ireland is not in Schengen and is tracked separately from the UK."
+      ]
+    }
+  },
+  "notInSchengen": {
+    "CY": "Cyprus is in the EU but not fully in Schengen. Days there do not count toward the 90.",
+    "AD": "Andorra is not in Schengen. Days there do not count, but you usually enter through France or Spain.",
+    "IE": "Ireland is not in Schengen. It has its own 90-days-per-visit limit.",
+    "GB": "The UK is not in Schengen. It has its own per-visit limit.",
+    "GP": "Guadeloupe is a French overseas territory and is not in Schengen.",
+    "MQ": "Martinique is a French overseas territory and is not in Schengen.",
+    "GF": "French Guiana is a French overseas territory and is not in Schengen.",
+    "RE": "Réunion is a French overseas territory and is not in Schengen.",
+    "YT": "Mayotte is a French overseas territory and is not in Schengen.",
+    "MF": "Saint Martin is a French overseas territory and is not in Schengen.",
+    "BL": "Saint Barthélemy is a French overseas territory and is not in Schengen.",
+    "PM": "Saint Pierre and Miquelon is a French overseas territory and is not in Schengen.",
+    "PF": "French Polynesia is a French overseas territory and is not in Schengen.",
+    "NC": "New Caledonia is a French overseas territory and is not in Schengen.",
+    "WF": "Wallis and Futuna is a French overseas territory and is not in Schengen."
+  },
+  "toVerify": [
+    "ETIAS: announced for the last quarter of 2026 with a EUR 20 fee. Is it live yet?",
+    "EES (Entry/Exit System): started 12 Oct 2025, full rollout around April 2026. Confirm current status.",
+    "UK ETA: probably not needed for someone who holds a UK visa. Confirm the visa type and expiry date.",
+    "UK visitor limit: 6 months per visit, no fixed yearly cap known. Decide the warning threshold. The app treats the last allowed day as one day before the same date 6 months after entry (cautious).",
+    "Ireland: is any pre-travel authorisation required now? Is a UK ETA needed for Ireland to UK? (Likely not for a UK visa holder.)",
+    "Older bilateral agreements between the US and some Schengen countries are not modelled."
+  ]
+}

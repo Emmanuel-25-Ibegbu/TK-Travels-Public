@@ -1,0 +1,28 @@
+# Production build check
+# What this shows: the files sent to browsers contain no demo data and no private keys.
+# Date: 2026-12-11 (UTC)
+# Commands (run in the repo folder): npx vite build, then search dist/ for each string.
+# The live site is built by Cloudflare Pages from the same code with the same command.
+
+| Searched for in dist/ | Why | Times found |
+|---|---|---|
+| `Sample Contact` | Demo-mode sample data | 0 |
+| `Sample Studio` | Demo-mode sample data | 0 |
+| `Sample bistro` | Demo-mode sample data | 0 |
+| `Sample café` | Demo-mode sample data | 0 |
+| `Sample planned trip` | Demo-mode sample data | 0 |
+| `Sample neighbourhood` | Demo-mode sample data | 0 |
+| `Sample city plan with no dates yet` | Demo-mode sample data | 0 |
+| `sb_secret_` | Supabase secret key prefix | 1 (library code, not a key, see below) |
+| `service_role` | Old-style admin key name | 0 |
+| `sk-ant` | Anthropic API key prefix | 0 |
+| The project's publishable key | Public by design, needed by the browser | 1 |
+| The project's address | Public by design, needed by the browser | 1 |
+
+The publishable key and project address are expected in the bundle, and on their own they reach only what logged-out-access.txt shows, plus sign-up and sign-in, which are open by design.
+
+The one `sb_secret_` match is inside the Supabase client library, where it checks what kind of key it was given:
+
+    Ka=e=>e.startsWith(`sb_publishable_`)||e.startsWith(`sb_secret_`)
+
+No secret key value appears anywhere in dist/.

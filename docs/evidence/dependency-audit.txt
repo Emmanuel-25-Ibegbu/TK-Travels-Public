@@ -1,0 +1,9 @@
+# Dependency check
+# Command: npm audit   (run in the repo folder)
+# Date: 2026-12-12 (UTC)
+
+$ npm audit
+found 0 vulnerabilities
+
+$ npm audit --omit=dev   (only packages shipped to the browser)
+found 0 vulnerabilities

@@ -1,0 +1,43 @@
+# Supabase's free plan pauses a project after 7 days with no activity.
+# This makes one tiny request twice a week so the app never goes to sleep.
+#
+# Needs two repository secrets (Settings → Secrets and variables → Actions):
+#   SUPABASE_URL              the project address, https://<project>.supabase.co
+#   SUPABASE_PUBLISHABLE_KEY  the sb_publishable_... key (never the secret key)
+# and the database function from supabase/003_keep_alive.sql.
+#
+# If a run fails, GitHub emails the repository owner.
+
+name: Keep Supabase awake
+
+on:
+  schedule:
+    - cron: '17 9 * * 1,4' # Mondays and Thursdays, 09:17 UTC
+  workflow_dispatch: {} # "Run workflow" button, for a manual test
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Call Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_PUBLISHABLE_KEY" ]; then
+            echo "::error::Add the SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY repository secrets first."
+            exit 1
+          fi
+          answer=$(curl -sS --fail-with-body --retry 3 --retry-delay 10 \
+            -X POST "${SUPABASE_URL%/}/rest/v1/rpc/keep_alive" \
+            -H "apikey: $SUPABASE_PUBLISHABLE_KEY" \
+            -H "Content-Type: application/json" \
+            -d '{}')
+          echo "Supabase answered: $answer"
+          if [ "$answer" != '"awake"' ]; then
+            echo "::error::Unexpected answer. Has supabase/003_keep_alive.sql been run?"
+            exit 1
+          fi

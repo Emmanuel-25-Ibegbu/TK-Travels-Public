@@ -1,0 +1,21 @@
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Secrets: never commit keys (Supabase, Stitch, Claude API)
+.env
+.env.*
+!.env.example
+
+# Personal source material stays out of this repo
+*.pdf
+import-data/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.local

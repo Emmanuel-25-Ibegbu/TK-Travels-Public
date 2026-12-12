@@ -1,0 +1,22 @@
+# Keep-alive workflow runs (.github/workflows/keep-alive.yml)
+# Source: GitHub Actions run history of the production repository, read through the GitHub API on 2026-12-11.
+# Schedule in the workflow: Mondays and Thursdays at 09:17 UTC, plus a manual "Run workflow" button.
+
+| Run created (UTC)    | Trigger                | Result  |
+|----------------------|------------------------|---------|
+| 2026-11-17 12:42:10  | Manual (Run workflow)  | success |
+| 2026-11-19 18:16:34  | Schedule               | success |
+| 2026-11-23 21:22:38  | Schedule               | success |
+| 2026-11-26 18:59:24  | Schedule               | success |
+| 2026-11-30 22:32:03  | Schedule               | success |
+| 2026-12-04 06:58:03  | Schedule               | success |
+| 2026-12-07 22:50:46  | Schedule               | success |
+| 2026-12-11 02:36:44  | Schedule               | success |
+
+# What this shows
+# - 8 runs and 8 successes, where a success means Supabase answered "awake" (the workflow fails on any other answer).
+# - The longest gap between runs was about 4 days 3 hours (Nov 19 to Nov 23).
+#   Supabase's free plan pauses a project after 7 days without activity, so the project never came close.
+# - GitHub starts scheduled runs late when it is busy, and these runs were created between about 9 and 22 hours
+#   after the 09:17 UTC slot, so two slots a week leave room for that delay.
+# - The same day, a logged-out call to the keep-alive function returned "awake" (see logged-out-access.txt).

@@ -1,0 +1,23 @@
+# F-02: unsafe links in the PDF report, before and after the fix
+# Date: 2026-12-12 (UTC)
+# Method: the same automated test ran against the report code from before the fix, then against the current code.
+# Command: npx vitest run src/data/report.test.ts -t "keeps only web links"   (run in the repo folder)
+
+## Before: the link is passed straight through
+AssertionError: expected { title: 'A', done: false, …(3) } to match object { mapUrl: undefined, …(1) }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "mapUrl": undefined,
+-   "websiteUrl": "https://example.org/menu",
++   "mapUrl": "javascript:alert(1)",
++   "websiteUrl": "example.org/menu",
+  }
+Test result: 1 failed
+
+## After: the unsafe link is dropped, and the plain web address is completed
+ ✓ src/data/report.test.ts > buildReport > keeps only web links, the same check the Cities screen uses 5ms
+Test result: 1 passed

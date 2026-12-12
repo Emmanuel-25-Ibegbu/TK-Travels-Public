@@ -1,0 +1,151 @@
+@import 'tailwindcss';
+
+/* Brand palette from the project brief (contrast checked against WCAG AA). */
+@theme {
+  --color-brand: #801352; /* buttons, active tab, links, key numbers */
+  --color-cream: #fff7e6; /* app background */
+  --color-card: #ffffff;
+  --color-line: #eadfcf; /* card borders */
+  --color-ink: #2b1a24; /* main text */
+  --color-ink-soft: #6b5a63; /* secondary text */
+  --color-highlight: #f6e3ec; /* selected chips, active tab pill */
+  --color-gold: #c8963e; /* decorative only, never text */
+
+  --color-ok: #2e7d4f;
+  --color-careful: #b45309;
+  --color-over: #b42318;
+  --color-over-bg: #fdecec;
+
+  --color-zone-schengen: #801352;
+  --color-zone-uk: #1e4e8c;
+  --color-zone-ireland: #0f766e;
+  --color-zone-other: #7a6f69;
+
+  /* Satoshi (Fontshare, free for commercial use), loaded in index.html.
+     Only weights 400, 500 and 700 exist: use font-normal, font-medium, font-bold. */
+  --font-sans: 'Satoshi', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Click feedback for everything clickable, app-wide.
+   Tailwind 4 gives buttons a plain arrow pointer, so put the pointing hand back,
+   and show a change on hover (mouse only) and on press (mouse and touch). */
+@layer base {
+  button:not(:disabled),
+  [role='button'],
+  [role='tab'],
+  a[href],
+  select,
+  label:has(> input[type='checkbox']),
+  input[type='checkbox'],
+  input[type='file'],
+  input[type='date'] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  button,
+  a[href],
+  [role='tab'] {
+    transition:
+      filter 120ms ease,
+      transform 80ms ease,
+      background-color 120ms ease,
+      border-color 120ms ease;
+  }
+
+  @media (hover: hover) {
+    button:not(:disabled):hover,
+    a[href]:hover {
+      filter: brightness(0.95);
+    }
+  }
+
+  button:not(:disabled):active,
+  a[href]:active {
+    filter: brightness(0.88);
+    transform: scale(0.98);
+  }
+
+  /* Visible outline for keyboard users. */
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+/* "Export as PDF": the report is hidden on screen; while it exists, it is the
+   only thing printed, so "Save as PDF" never captures the app screens. */
+.print-report {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  body:has(> .print-report) > #root {
+    display: none;
+  }
+
+  .print-report {
+    display: block;
+  }
+}
+
+/* Gentle pulse on the sign-in globe's place dots, only for people who allow motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .globe-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: globe-pulse 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes globe-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.35);
+  }
+}
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  display: inline-block;
+  white-space: nowrap;
+  direction: ltr;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.material-symbols-outlined.filled {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}

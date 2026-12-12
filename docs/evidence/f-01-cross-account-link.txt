@@ -1,0 +1,21 @@
+# F-01: attaching an item to another user's city, before and after the fix
+# Date: 2026-12-12 (UTC)
+# Method: the real SQL files ran in a throwaway Postgres in memory, with two made-up users. Alice owns a city, and Bob,
+#   who knows its random ID, tries to attach his own checklist item to it. No live data is touched.
+# Repeat it: npx vitest run supabase -t "F-01"   (run in the repo folder)
+
+Bob's request:
+  insert into public.checklist_items (city_id, category, title) values ('<Alice's city>', 'Transit', 'Planted by Bob')
+
+## Before: files 001 and 002 only
+  Database answer:                              accepted, 1 row added
+  Cities Bob can read:                          0   (reading was already blocked by RLS)
+  Items sitting on a city with another owner:   1
+
+## After: with file 004
+  Database answer:                              refused, error 23503
+    insert or update on table "checklist_items" violates foreign key constraint "checklist_items_city_same_owner"
+  Cities Bob can read:                          0
+  Items sitting on a city with another owner:   0
+
+The same rule is in place in the live project: see supabase-004-result.png.
